@@ -1,0 +1,13 @@
+@echo off
+echo Installing dependencies...
+pip install django djangorestframework django-cors-headers pandas scikit-learn joblib numpy
+echo.
+echo Running migrations...
+python manage.py makemigrations prediction_app
+python manage.py migrate
+echo.
+echo Training ML model...
+python ml/train_model.py
+echo.
+echo Starting server...
+python manage.py runserver
